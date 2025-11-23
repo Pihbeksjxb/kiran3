@@ -1,0 +1,240 @@
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>View Ideas</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+/* Page background: solid yellow */
+body {
+    background: #FFD400;
+    min-height: 100vh;
+    color: #000;
+    -webkit-font-smoothing:antialiased;
+}
+
+/* Make containers stand out on the yellow background */
+.container, .card {
+    background: transparent;
+}
+
+/* Navbar: black with yellow text */
+.navbar {
+    background: #000 !important;
+}
+.navbar-brand, .nav-link {
+    color: #FFD400 !important;
+    font-weight: 600;
+}
+.nav-link.active {
+    background: #FFD400;
+    color: #000 !important;
+    border-radius: 6px;
+    padding: 6px 10px;
+}
+
+/* Cards: dark with yellow borders and readable white text */
+.card.card-idea {
+    background: rgba(0,0,0,0.75);
+    color: #fff;
+    border: 2px solid #FFD400;
+    border-radius: 10px;
+}
+
+/* Summary header styling */
+summary.p-3.idea-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    list-style: none;
+    cursor: pointer;
+}
+details summary::-webkit-details-marker { display:none; }
+details summary { outline: none; }
+
+/* Title & meta */
+.summary-title { font-weight: 700; color: #FFD400; }
+.summary-meta { font-size: 0.9rem; color: rgba(255,212,0,0.85); }
+
+/* Card body separation */
+details[open] .card-body { border-top: 1px solid rgba(255,212,0,0.12); }
+
+/* Badges tuned for theme */
+.badge.bg-success { background: #FFD400; color: #000; }
+.badge.bg-primary { background: #FFD400; color: #000; }
+.badge.bg-warning { background: #000; color: #FFD400; }
+.badge.bg-info { background: #000; color: #FFD400; }
+
+/* Buttons - subtle yellow outline on dark card */
+.btn-outline-primary {
+    color: #FFD400;
+    border-color: rgba(255,212,0,0.6);
+}
+.btn-outline-primary:hover {
+    background: #FFD400;
+    color: #000;
+    border-color: #FFD400;
+}
+
+/* Animations remain */
+.fade-in {
+    animation: fadeIn 1.2s ease-in-out forwards;
+    opacity: 0;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.slide-up {
+    animation: slideUp 0.9s ease-out forwards;
+    opacity: 0;
+}
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.nav-link:hover { text-decoration: underline; transition: 0.2s; }
+.btn:hover { transform: scale(1.03); transition: 0.2s ease-in-out; }
+
+/* Make text inside main container more readable on yellow background */
+.container.mt-4.fade-in h2, .container.mt-4.fade-in p { color: #000; }
+
+/* Ensure details content text is white for readability inside dark cards */
+.card-body { color: #eee; }
+
+/* Small improvements for mobile */
+@media (max-width: 575px) {
+    .summary-title { font-size: 1rem; }
+}
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-dark navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">💡 Idea Pitching</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="submit.html">Submit Idea</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="ideas.html">View Ideas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="howtopitch.html">How to Pitch</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4 fade-in">
+        <h2 class="text-center mb-4">Submitted Ideas</h2>
+
+        <p class="text-center text-muted mb-4">This is a front-end only view. Click an idea to expand details.</p>
+
+        <div class="row g-4">
+            <!-- Idea 1 -->
+            <div class="col-md-6">
+                <details class="card card-idea shadow-sm">
+                    <summary class="p-3 idea-summary">
+                        <div>
+                            <div class="summary-title">Smart Waste Management System</div>
+                            <div class="summary-meta">Submitted by: Priya • Category: Environment</div>
+                        </div>
+                        
+                    </summary>
+                    <div class="card-body">
+                        <p><strong>Problem:</strong> Overflowing waste bins, inefficient collection routes and lack of real-time monitoring.</p>
+                        <p><strong>Solution:</strong> IoT-enabled sensors on bins report fill levels; routes are optimized based on live data; mobile app for citizens to report issues.</p>
+                        <p><strong>Benefits:</strong> Reduced overflowing, optimized collection costs, cleaner streets.</p>
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <small class="text-muted">Votes: 124</small>
+                            <a href="#" class="btn btn-sm btn-outline-primary">View More</a>
+                        </div>
+                    </div>
+                </details>
+            </div>
+
+            <!-- Idea 2 -->
+            <div class="col-md-6">
+                <details class="card card-idea shadow-sm">
+                    <summary class="p-3 idea-summary">
+                        <div>
+                            <div class="summary-title">AI Attendance Tracker</div>
+                            <div class="summary-meta">Submitted by: Rahul • Category: Technology</div>
+                        </div>
+                        
+                    </summary>
+                    <div class="card-body">
+                        <p><strong>Problem:</strong> Manual attendance is error-prone and time-consuming in large classes.</p>
+                        <p><strong>Solution:</strong> Face-recognition + QR fallback system that records attendance automatically with privacy options and local processing.</p>
+                        <p><strong>Benefits:</strong> Faster attendance, reduced admin load, analytics for participation.</p>
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <small class="text-muted">Votes: 82</small>
+                            <a href="#" class="btn btn-sm btn-outline-primary">View More</a>
+                        </div>
+                    </div>
+                </details>
+            </div>
+
+            <!-- Idea 3 -->
+            <div class="col-md-6">
+                <details class="card card-idea shadow-sm">
+                    <summary class="p-3 idea-summary">
+                        <div>
+                            <div class="summary-title">Community Skill Swap Platform</div>
+                            <div class="summary-meta">Submitted by: Meera • Category: Social</div>
+                        </div>
+                       
+                    </summary>
+                    <div class="card-body">
+                        <p><strong>Problem:</strong> People want to learn new skills but courses are costly.</p>
+                        <p><strong>Solution:</strong> Web platform where users offer short lessons in exchange for learning other skills (time-credit system).</p>
+                        <p><strong>Benefits:</strong> Affordable learning, stronger local networks, skill-sharing economy.</p>
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <small class="text-muted">Votes: 46</small>
+                            <a href="#" class="btn btn-sm btn-outline-primary">View More</a>
+                        </div>
+                    </div>
+                </details>
+            </div>
+
+            <!-- Idea 4 (example) -->
+            <div class="col-md-6">
+                <details class="card card-idea shadow-sm">
+                    <summary class="p-3 idea-summary">
+                        <div>
+                            <div class="summary-title">Green Roof Initiative for Campus</div>
+                            <div class="summary-meta">Submitted by: Campus Green Team • Category: Sustainability</div>
+                        </div>
+                        
+                    </summary>
+                    <div class="card-body">
+                        <p><strong>Problem:</strong> Urban heat and limited green cover on buildings.</p>
+                        <p><strong>Solution:</strong> Implement modular green roofs on campus buildings with student-led maintenance.</p>
+                        <p><strong>Benefits:</strong> Cooler buildings, biodiversity, educational opportunities.</p>
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <small class="text-muted">Votes: 29</small>
+                            <a href="#" class="btn btn-sm btn-outline-primary">View More</a>
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </div>
+
+        <div class="text-center mt-4">
+            <p class="text-muted">To add new ideas use the Submit Idea page (forms there can be wired to a backend later).</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

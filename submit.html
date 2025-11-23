@@ -1,0 +1,273 @@
+<!doctype html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Idea</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        /* Page background: solid black */
+        body {
+            background: #000;
+            min-height: 100vh;
+            color: #fff;
+            -webkit-font-smoothing:antialiased;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        }
+
+        /* Navbar: yellow with black text */
+        .navbar {
+            background: #FFD400 !important;
+        }
+        .navbar-brand, .nav-link {
+            color: #000 !important;
+            font-weight: 600;
+        }
+        .nav-link.active {
+            background: #000;
+            color: #FFD400 !important;
+            border-radius: 6px;
+            padding: 6px 10px;
+        }
+
+        /* Container layout */
+        .container {
+            padding-top: 36px;
+            padding-bottom: 48px;
+        }
+
+        /* Colorful card with animations */
+        .card.p-4 {
+            position: relative;
+            overflow: hidden;
+            border-radius: 16px;
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(255,107,53,0.12), rgba(255,212,0,0.06));
+            border: 1px solid rgba(255,255,255,0.06);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.02);
+            color: #fff;
+            transition: transform 0.45s cubic-bezier(.2,.9,.3,1), box-shadow 0.45s;
+            transform-origin: center;
+            animation: cardPop 0.9s ease both;
+        }
+        @keyframes cardPop {
+            from { transform: translateY(18px) scale(0.985); opacity: 0; }
+            to   { transform: translateY(0) scale(1); opacity: 1; }
+        }
+        .card.p-4:hover {
+            transform: translateY(-6px) scale(1.01);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.75), inset 0 1px 0 rgba(255,255,255,0.02);
+        }
+
+        /* Decorative colorful blobs (pure CSS) */
+        .card.p-4::before,
+        .card.p-4::after {
+            content: "";
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            filter: blur(36px);
+            z-index: 0;
+            opacity: 0.18;
+            transform: translate3d(0,0,0);
+            pointer-events: none;
+        }
+        .card.p-4::before {
+            right: -80px;
+            top: -60px;
+            background: radial-gradient(circle at 20% 20%, #FFD400, transparent 40%),
+                        radial-gradient(circle at 80% 80%, #ff6b35, transparent 40%);
+            animation: floatSlow 8s ease-in-out infinite;
+        }
+        .card.p-4::after {
+            left: -100px;
+            bottom: -70px;
+            width: 340px;
+            height: 340px;
+            background: radial-gradient(circle at 30% 30%, #00d4ff 0%, transparent 30%),
+                        radial-gradient(circle at 70% 70%, #9b59ff 0%, transparent 30%);
+            animation: floatSlow 10s ease-in-out infinite reverse;
+        }
+        @keyframes floatSlow {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(6deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+
+        /* Heading banner */
+        .heading-banner {
+            display: inline-block;
+            padding: 10px 18px;
+            border-radius: 999px;
+            background: linear-gradient(90deg,#ff6b35,#ffa500);
+            color: #fff;
+            font-weight: 800;
+            box-shadow: 0 6px 18px rgba(255,107,53,0.18);
+            margin-bottom: 18px;
+            z-index: 2;
+            position: relative;
+            transform: translateZ(0);
+            animation: bannerFloat 3.2s ease-in-out infinite;
+        }
+        @keyframes bannerFloat {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        /* Form field styling (colorful and elevated) */
+        .form-label {
+            font-weight: 700;
+            color: rgba(255,255,255,0.92);
+            letter-spacing: 0.2px;
+            font-size: 0.95rem;
+        }
+        .form-control, .form-select, textarea.form-control {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            color: #fff;
+            padding: 12px 14px;
+            border-radius: 10px;
+            transition: all 0.28s ease;
+            z-index: 2;
+            position: relative;
+            backdrop-filter: blur(3px);
+        }
+        textarea.form-control { min-height: 110px; resize: vertical; }
+
+        .form-control::placeholder { color: rgba(255,255,255,0.45); font-weight: 500; }
+
+        .form-control:focus, .form-select:focus, textarea.form-control:focus {
+            outline: none;
+            border-color: rgba(255,212,0,0.9);
+            box-shadow: 0 6px 22px rgba(255,212,0,0.06), 0 0 0 6px rgba(255,212,0,0.035);
+            background: rgba(255,255,255,0.03);
+        }
+
+        /* small meta row */
+        .meta-row {
+            display:flex;
+            gap:12px;
+            align-items:center;
+            color: rgba(255,255,255,0.8);
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            z-index: 2;
+        }
+
+        /* Submit button: vibrant gradient with shine */
+        .btn-submit {
+            background: linear-gradient(90deg,#ff6b35 0%, #ffbd45 60%, #ffd400 100%);
+            color: #111;
+            font-weight: 800;
+            border-radius: 10px;
+            padding: 12px 18px;
+            border: none;
+            box-shadow: 0 10px 30px rgba(255,107,53,0.18), 0 4px 8px rgba(0,0,0,0.4);
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+            width: 100%;
+            z-index: 2;
+        }
+        .btn-submit:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 48px rgba(255,107,53,0.28);
+        }
+        .btn-submit:active {
+            transform: translateY(-1px) scale(0.995);
+        }
+
+        /* small floating help text */
+        .help-line { color: rgba(255,255,255,0.7); font-size: 0.9rem; }
+
+        /* Responsive tweaks */
+        @media (max-width: 767px) {
+            .card.p-4::before, .card.p-4::after { display:none; }
+            .card.p-4 { padding: 1.25rem; border-radius: 12px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-dark navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">💡 Idea Pitching</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="submit.html">Submit Idea</a></li>
+                    <li class="nav-item"><a class="nav-link" href="ideas.html">View Ideas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="howtopitch.html">How to Pitch</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Form Section -->
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-md-10">
+                <h2 class="text-center mb-3" style="color:#fff;">
+                    <span class="heading-banner">Submit Your Idea ✨</span>
+                </h2>
+
+                <div class="card p-4 shadow-sm">
+                    <form>
+                        <div class="meta-row">
+                            <div class="help-line">Share your idea to help students & campus life.</div>
+                            <div class="ms-auto help-line">All fields required</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Idea Title</label>
+                            <input type="text" class="form-control" placeholder="Short, descriptive title" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Problem Statement</label>
+                            <textarea class="form-control" placeholder="What problem does this solve?" required></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Idea Description</label>
+                            <textarea class="form-control" placeholder="Explain the solution, steps and benefits" required></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Category</label>
+                            <select class="form-select" required>
+                                <option value="">Select</option>
+                                <option>Technology</option>
+                                <option>Environment</option>
+                                <option>Education</option>
+                                <option>Healthcare</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Attach optional image URL</label>
+                            <input type="url" class="form-control" placeholder="https://example.com/image.jpg">
+                        </div>
+
+                        <button class="btn-submit" type="submit">Submit Idea</button>
+                    </form>
+                </div>
+
+                <p class="text-center mt-3" style="color:rgba(255,255,255,0.7);">Thank you — your idea helps build a better campus.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

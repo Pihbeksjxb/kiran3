@@ -1,0 +1,224 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>About</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        :root{
+            --brand-yellow: #FFD400;
+            --brand-dark: #111;
+            --muted: rgba(255,255,255,0.75);
+            --accent: #ff6b35;
+        }
+
+        /* Page background: black */
+        body {
+            background: #000;
+            color: #fff;
+            min-height: 100vh;
+            -webkit-font-smoothing:antialiased;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        }
+
+        /* Navbar: yellow with black text and subtle animation */
+        .navbar {
+            background: var(--brand-yellow) !important;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.45);
+            border-bottom: 1px solid rgba(0,0,0,0.08);
+            animation: navDrop 0.7s cubic-bezier(.2,.9,.3,1);
+        }
+        .navbar-brand, .nav-link {
+            color: #000 !important;
+            font-weight: 700;
+        }
+        .nav-link { transition: transform .18s ease, color .18s ease; }
+        .nav-link:hover { transform: translateY(-2px); text-decoration: none; color: #000 !important; }
+        .nav-link.active {
+            background: #000;
+            color: var(--brand-yellow) !important;
+            border-radius: 8px;
+            padding: 6px 12px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+        }
+
+        @keyframes navDrop {
+            from { transform: translateY(-14px); opacity: 0; }
+            to   { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Container & headings */
+        .container { padding-top: 30px; }
+        h2 { font-weight: 800; letter-spacing: -0.6px; margin-bottom: 8px; }
+        .lead-muted { color: rgba(255,255,255,0.85); }
+
+        /* Team section cards - gradient black -> yellow */
+        .team-row { margin-top: 28px; }
+        .team-card {
+            /* Gradient that starts deep black and flows to brand yellow */
+            background: linear-gradient(160deg,
+                        rgba(10,10,10,0.98) 0%,
+                        rgba(18,18,18,0.95) 45%,
+                        rgba(255,212,0,0.06) 75%,
+                        rgba(255,212,0,0.18) 100%);
+            border: 1px solid rgba(255,212,0,0.08);
+            color: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform .28s ease, box-shadow .28s ease, background .28s ease;
+            position: relative;
+            padding: 20px;
+            box-shadow: 0 8px 26px rgba(0,0,0,0.65);
+        }
+        .team-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 22px 60px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.02);
+            background: linear-gradient(160deg,
+                        rgba(10,10,10,0.99) 0%,
+                        rgba(25,20,10,0.96) 45%,
+                        rgba(255,212,0,0.12) 75%,
+                        rgba(255,212,0,0.28) 100%);
+        }
+
+        .avatar {
+            width:120px;height:120px;border-radius:50%;
+            object-fit:cover;border:4px solid rgba(255,212,0,0.22);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.7);
+            transition: transform .35s ease, box-shadow .35s ease;
+            background: linear-gradient(135deg,var(--brand-yellow),var(--accent));
+        }
+        .team-card:hover .avatar { transform: scale(1.05) rotate(-2deg); box-shadow: 0 12px 38px rgba(255,212,0,0.08); }
+
+        .role { color: rgba(255,255,255,0.85); margin-bottom:8px; }
+        .bio { color: rgba(255,255,255,0.92); font-size:0.95rem; }
+
+        .profile-cta {
+            background: linear-gradient(90deg,var(--brand-yellow), #ffb800);
+            color: #000;
+            font-weight:700;
+            border-radius:8px;
+            padding:6px 10px;
+            display:inline-block;
+            transition: transform .18s ease, box-shadow .18s ease;
+        }
+        .profile-cta:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(255,212,0,0.18); text-decoration:none; }
+
+        /* subtle decorative glow blobs behind cards (reduced opacity to match gradient) */
+        .team-card::before, .team-card::after {
+            content:"";
+            position:absolute;
+            filter: blur(36px);
+            opacity: 0.09;
+            pointer-events:none;
+            z-index:0;
+        }
+        .team-card::before { width:160px;height:160px; right:-40px; top:-30px; background: radial-gradient(circle,#FFD400, transparent 45%); transform: rotate(8deg); }
+        .team-card::after { width:220px;height:220px; left:-70px; bottom:-40px; background: radial-gradient(circle,#222, transparent 40%); opacity:0.06; }
+
+        /* content z-index */
+        .team-card > * { position: relative; z-index:2; }
+
+        /* animations for appearance */
+        .fade-in { animation: fadeIn .9s ease both; opacity:0; }
+        @keyframes fadeIn { to { opacity:1; transform: none; } }
+
+        .slide-up { transform: translateY(22px); opacity:0; animation: slideUp .7s ease forwards; }
+        .slide-up.delay-1 { animation-delay: .08s; }
+        .slide-up.delay-2 { animation-delay: .16s; }
+        @keyframes slideUp { to { transform: translateY(0); opacity:1; } }
+
+        /* responsive tweaks */
+        @media (max-width:767px) {
+            .avatar { width:96px;height:96px; }
+            .team-card { padding:16px; border-radius:10px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">💡 Idea Pitching</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="submit.html">Submit Idea</a></li>
+                    <li class="nav-item"><a class="nav-link" href="ideas.html">View Ideas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="howtopitch.html">How to Pitch</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4 fade-in">
+        <h2>About This Website</h2>
+        <p class="lead-muted">
+            The Student Idea Pitching Platform empowers students to present their innovative ideas
+            through a structured and user-friendly interface. This is a front-end–only project built
+            with HTML and Bootstrap.
+        </p>
+    </div>
+
+    <!-- Team section -->
+    <div class="container team-row mb-5 fade-in">
+        <h3 class="mb-4">Meet the Team</h3>
+
+        <div class="row g-4">
+            <!-- Profile 1 -->
+            <div class="col-md-4">
+                <div class="team-card slide-up">
+                    <div class="text-center">
+                        <img src="IMG_4932.HEIC" alt="Team member 1" class="avatar mb-3">
+                        <h5 class="mb-1">Ch. Kiran</h5>
+                        <div class="role">Frontend Developer</div>
+                        <p class="bio">Built the responsive UI and interactive components using Bootstrap and custom CSS. Focus on accessible layouts and animations.</p>
+                        <a href="#" class="profile-cta">View Profile</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile 2 -->
+            <div class="col-md-4">
+                <div class="team-card slide-up delay-1">
+                    <div class="text-center">
+                        <img src="https://via.placeholder.com/140" alt="Team member 2" class="avatar mb-3">
+                        <h5 class="mb-1">K. Vamshi</h5>
+                        <div class="role">UX Designer</div>
+                        <p class="bio">Designed user flows, accessibility improvements, and polished visual details across the site.</p>
+                        <a href="#" class="profile-cta">View Profile</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile 3 -->
+            <div class="col-md-4">
+                <div class="team-card slide-up delay-2">
+                    <div class="text-center">
+                        <img src="https://via.placeholder.com/140" alt="Team member 3" class="avatar mb-3">
+                        <h5 class="mb-1">Pranay Raj</h5>
+                        <div class="role">Project Contributor</div>
+                        <p class="bio">Assisted with integrations, testing and documentation to keep the project maintainable and ready for future backend work.</p>
+                        <a href="#" class="profile-cta">View Profile</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
